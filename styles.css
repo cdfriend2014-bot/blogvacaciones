@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* === Variables === */
+:root {
+  --rosa: #ffcdd4;
+  --rosa-oscuro: #f4a1ad;
+  --rosa-claro: #fff0f2;
+  --crema: #fdf6e3;
+  --marron: #6b3a2a;
+  --marron-suave:#a0614f;
+  --texto: #4a2319;
+  --sombra: rgba(107, 58, 42, 0.15);
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--crema);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,205,212,0.35) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(255,205,212,0.25) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f4a1ad' stroke-width='0.4' opacity='0.25'%3E%3Crect x='1' y='1' width='78' height='78'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--texto);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* === Header === */
+header {
+  background-color: var(--rosa);
+  border-bottom: 3px double var(--marron);
+  padding: 2.5rem 1rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before,
+header::after {
+  content: '✦';
+  font-size: 1.4rem;
+  color: var(--marron-suave);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+header::before { left: 2rem; }
+header::after { right: 2rem; }
+
+header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-style: italic;
+  color: var(--marron);
+  letter-spacing: 0.05em;
+  text-shadow: 1px 2px 0 rgba(255,255,255,0.6);
+}
+
+header h1::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--marron-suave), transparent);
+  margin: 0.5rem auto 0;
+}
+
+/* === Navegación === */
+nav {
+  background-color: var(--marron);
+  padding: 0;
+  text-align: center;
+  border-bottom: 2px solid var(--rosa-oscuro);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+nav ul li a {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  color: var(--rosa-claro);
+  text-decoration: none;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.25s, color 0.25s;
+  border-right: 1px solid rgba(255,205,212,0.2);
+}
+
+nav ul li:last-child a { border-right: none; }
+
+nav ul li a:hover {
+  background-color: var(--rosa-oscuro);
+  color: var(--marron);
+}
+
+/* === Layout principal === */
+main {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  grid-template-rows: auto;
+  gap: 2rem;
+}
+
+/* section ocupa toda la columna izquierda */
+main section {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* los aside van en la columna derecha */
+main aside {
+  grid-column: 2;
+}
+
+main aside + aside {
+  grid-column: 2;
+}
+
+/* === Artículos === */
+article {
+  background: #fff8f9;
+  border: 1px solid var(--rosa-oscuro);
+  border-radius: 2px;
+  padding: 1.8rem 2rem;
+  position: relative;
+  box-shadow: 3px 4px 12px var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 6px; right: -6px; bottom: -6px;
+  border: 1px solid var(--rosa);
+  border-radius: 2px;
+  z-index: -1;
+}
+
+article:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 8px 20px var(--sombra);
+}
+
+article h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--marron);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--rosa-oscuro);
+}
+
+article img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--rosa);
+  outline: 1px solid var(--rosa-oscuro);
+  margin-bottom: 1rem;
+  filter: sepia(15%) saturate(0.9);
+  transition: filter 0.3s;
+}
+
+article:hover img {
+  filter: sepia(5%) saturate(1);
+}
+
+article p {
+  color: var(--texto);
+  font-size: 0.97rem;
+}
+
+/* === Aside === */
+aside {
+  background: var(--rosa-claro);
+  border: 1px solid var(--rosa-oscuro);
+  border-left: 4px solid var(--marron-suave);
+  padding: 1.4rem 1.2rem;
+  font-size: 0.93rem;
+  box-shadow: 2px 3px 8px var(--sombra);
+  border-radius: 2px;
+  align-self: start;
+}
+
+aside h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--marron);
+  margin-bottom: 0.6rem;
+  font-style: italic;
+}
+
+aside p {
+  color: var(--texto);
+  line-height: 1.7;
+}
+
+/* === Footer === */
+footer {
+  background-color: var(--marron);
+  border-top: 3px double var(--rosa-oscuro);
+  color: var(--rosa-claro);
+  text-align: center;
+  padding: 1.4rem 1rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+/* === Responsive === */
+@media (max-width: 750px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  main section,
+  main aside,
+  main aside + aside {
+    grid-column: 1;
+  }
+
+  header::before,
+  header::after { display: none; }
+
+  nav ul li a {
+    padding: 0.65rem 1rem;
+    font-size: 0.82rem;
+  }
+}
